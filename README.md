@@ -5,6 +5,8 @@ A self-hosted, hands-on Cross-Site Scripting practice academy — 72 labs, begin
 ## Run it
 
 ```
+unzip xss-bugs-lab
+cd xss-bugs-lab
 npm install
 npm run dev
 ```
