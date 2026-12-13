@@ -59,3 +59,7 @@ A few infrastructure decisions worth knowing about if you extend this:
 - PM1-PM3 (and CSP3/CSP5/DC1/DC2/DC3) use a real second origin (`http://localhost:3001`) rather than simulating cross-origin behavior same-origin, specifically so origin-check bypasses are genuinely demonstrable, not just theoretical.
 - Uses system font stacks rather than `next/font/google`, since Google Fonts requires a network fetch at build time that would break "works offline after npm install."
 - Single local learner account, no login system — progress tracked via an auto-created session cookie.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
