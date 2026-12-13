@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #0b0e14;
+  --bg-panel: #131722;
+  --bg-panel-raised: #1a1f2e;
+  --bg-inset: #080a0f;
+
+  --ink-primary: #e6e9ef;
+  --ink-muted: #8892a6;
+  --ink-faint: #545e73;
+
+  --signal-amber: #f2a93b;
+  --signal-amber-dim: #7a5a24;
+  --signal-teal: #4fb3a8;
+  --signal-teal-dim: #285d57;
+  --danger-coral: #e5555a;
+  --danger-coral-dim: #6b2a2c;
+
+  --border-hairline: #232838;
+}
+
+@theme inline {
+  --color-void: var(--bg-void);
+  --color-panel: var(--bg-panel);
+  --color-panel-raised: var(--bg-panel-raised);
+  --color-inset: var(--bg-inset);
+
+  --color-ink-primary: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+
+  --color-amber: var(--signal-amber);
+  --color-amber-dim: var(--signal-amber-dim);
+  --color-teal: var(--signal-teal);
+  --color-teal-dim: var(--signal-teal-dim);
+  --color-coral: var(--danger-coral);
+  --color-coral-dim: var(--danger-coral-dim);
+
+  --color-hairline: var(--border-hairline);
+
+  --font-ui: -apple-system, "Segoe UI", Roboto, Inter, Helvetica, Arial,
+    sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono",
+    Consolas, "Liberation Mono", monospace;
+}
+
+* {
+  border-color: var(--border-hairline);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg-void);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+}
+
+::selection {
+  background: var(--signal-amber-dim);
+  color: var(--ink-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@keyframes trace-pulse {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.trace-dot {
+  animation: trace-pulse 2.4s ease-in-out infinite;
+}
